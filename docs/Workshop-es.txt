@@ -1,0 +1,34 @@
+[b]Requiere Meitou Client 0.59.2 o posterior. Probado en la versión 0.59.2 en partidas locales. Disponible en español e inglés.[/b]
+
+Un guerrero valiente puede atraer a los enemigos para proteger a un compañero herido. Una herrera inteligente tiene más posibilidades de fabricar equipo excepcional. Un explorador temeroso puede huir si está malherido. Personality Quirks da efectos de combate y trabajo a nueve personalidades de Kenshi sin alterar los niveles entrenados.
+
+[h2]Primeros pasos[/h2]
+Suscríbete, activa PersonalityQuirks-Meitou en el lanzador de Meitou y reinicia el cliente. Puedes continuar una partida guardada. Este mod usa la API de Meitou. No necesitas RE_Kenshi ni el Personality Quirks original. Si instalaste esta versión manualmente, mueve la copia local fuera de la carpeta de mods para recibir las actualizaciones de Workshop.
+
+Abre las estadísticas y pasa el cursor sobre [b]Personalidad[/b], junto a Atributos, para ver el rasgo del personaje. En Ajustes → Mods → PersonalityQuirks-Meitou, los efectos del jugador y ambas opciones de pánico vienen activados. Los efectos de los NPC vienen desactivados. Los ajustes de efectos también controlan quién puede emitir y recibir auras. El pánico se configura por separado.
+
+[h2]Efectos de las personalidades[/h2]
+[list]
+[*][b]Honorable — Arenga[/b] +15% de defensa cuerpo a cuerpo y +5% de tiro de precisión. En combate otorga +5% de defensa cuerpo a cuerpo a los aliados a 10 m o menos.
+[*][b]Traicionera — Juego sucio[/b] +10% de sigilo. Inflige un 10% más de daño cuerpo a cuerpo a enemigos que tienen a otra persona como objetivo.
+[*][b]Inteligente — Método[/b] +10% de ciencia, −5% de trabajo manual y agricultura. La probabilidad de crítico al fabricar aumenta un 20% respecto a su valor inicial. Un 5% pasa a ser un 6%. Compatible con CraftCrit.
+[*][b]Torpe — Suerte de principiante[/b] +10% de trabajo manual. Cada golpe cuerpo a cuerpo contra un enemigo tiene un 5% de probabilidad de causar daño doble. Enfriamiento de 90 segundos.
+[*][b]Valiente — Osadía[/b] +10% de defensa cuerpo a cuerpo y +5% de atención enemiga. Con Provocar, las bonificaciones totales son +10% de ataque, +20% de defensa cuerpo a cuerpo y +30% de atención. Tú decides cuándo provocar.
+[*][b]Temerosa — Pánico[/b] +10% de atletismo y +5% de velocidad de recarga a distancia. Las heridas graves en combate pueden provocar una huida de cuatro segundos, salvo si las piernas están muy dañadas. La probabilidad es del 25% cada 30 segundos para el jugador y de un tercio cada 10 segundos para los NPC. Enfriamiento de 60 segundos.
+[*][b]Amable — Alegría[/b] +10% de medicina, +5% de tiro de precisión y −5% de asesinato. Los aliados a 10 m o menos ganan un 5% en trabajo manual, ciencia, ingeniería, robótica, fabricación de armas, armaduras y ballestas, agricultura y cocina.
+[*][b]Fría / Cruel — Sadismo[/b] +10% de ataque y −5% de defensa cuerpo a cuerpo. Inflige un 10% más de daño cuerpo a cuerpo a enemigos con menos del 75% de salud total.
+[*][b]Maníaca — Frenesí[/b] +10% de ataque y −10% de defensa cuerpo a cuerpo. El primer golpe que cause daño activa 10 segundos de frenesí. Ignora tambaleos leves, recarga ballestas personales un 20% más rápido y evita un 20% menos el fuego amigo. Los tropiezos fuertes, los derribos y el daño recibido se mantienen. Tras 80 segundos desde la activación, otro golpe puede reactivar el frenesí.
+[/list]
+Las auras del mismo tipo no se acumulan. El mod no da órdenes automáticas de curación ni de trabajo. Los temporizadores se reinician al cargar la partida.
+
+[h2]Ballestas personales[/h2]
+Una dispersión menor agrupa mejor los disparos. Una mayor evasión del fuego amigo protege a tus aliados. Estos ajustes adicionales no afectan a las torretas.
+[list]
+[*]Traicionera — dispersión −10%, evasión del fuego amigo −10%
+[*]Inteligente — dispersión −5%, evasión +5%
+[*]Torpe — dispersión +5%, evasión −5%
+[*]Valiente — dispersión +5%, evasión +5%
+[*]Fría / Cruel — dispersión −5%, evasión −5%
+[/list]
+
+[url=https://github.com/dausthekaus/PersonalityQuirks-Meitou]Código y documentación[/url]

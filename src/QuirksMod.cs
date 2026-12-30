@@ -1,3 +1,4 @@
+using Meitou.Simulation.Combat;
 using Meitou.Modding;
 using Meitou.Simulation;
 using Meitou.Simulation.Aggro;
@@ -15,7 +16,7 @@ public sealed class Options
     [Setting("Player panic", Hint = "Only badly injured Fearful characters can panic in combat.")]
     public bool PlayerPanic { get => Volatile.Read(ref field); set => Volatile.Write(ref field, value); } = true;
 
-    [Setting("NPC panic", Hint = "Fearful NPCs can panic in combat regardless of injury.")]
+    [Setting("NPC panic", Hint = "Only badly injured Fearful characters can panic in combat.")]
     public bool NpcPanic { get => Volatile.Read(ref field); set => Volatile.Write(ref field, value); } = true;
 
     internal bool Stats(bool player) => player ? PlayerStats : NpcStats;
@@ -30,10 +31,11 @@ public sealed class QuirksMod : IMod
         Spanish.Register(context);
         context.AddSettings(options);
         Ratings.Install(context.Harmony);
+        Methodical.Install(context.Harmony);
         context.AddSystem("personality", ctx => new QuirkSystem(context.Data, context.Population.FactionId,
-            ctx.Find<FleeSystem>(), context.RngPurpose, options), SystemAnchor.End);
+            ctx.Find<FleeSystem>(), ctx.Find<CombatSystem>(), context.Population.Relations, context.RngPurpose, options), SystemAnchor.End);
         new QuirksUi(options, context.Tr).Install(context);
-        context.Log("Personality Quirks loaded. Passive effects and Fearful panic.");
+        context.Log("Personality Quirks loaded. Nine personality quirks.");
     }
 }
 
@@ -44,7 +46,7 @@ internal enum Tag
     Brave = 9, Fearful = 10, WarmKind = 11, ColdCruel = 12, Normal = 13, Maniacal = 14
 }
 
-internal readonly record struct Trait(Tag Tag, bool Player)
+internal readonly record struct Trait(Tag Tag, bool Player, string Phase = "")
 {
     public string Name => Tag switch
     {
@@ -53,40 +55,57 @@ internal readonly record struct Trait(Tag Tag, bool Player)
         _ => Enum.IsDefined(Tag) ? Tag.ToString() : "Unknown"
     };
 
+    public string Quirk => Tag switch
+    {
+        Tag.Honorable => "Rallying",
+        Tag.Traitorous => "Dirty Tactics",
+        Tag.Smart => "Methodical",
+        Tag.Dumb => "Dumb Luck",
+        Tag.Brave => "Daring",
+        Tag.Fearful => "Panic",
+        Tag.WarmKind => "Cheerful",
+        Tag.ColdCruel => "Sadistic",
+        Tag.Maniacal => "Frenzy",
+        _ => "Quirk"
+    };
+
     public string Effect => Tag switch
     {
-        Tag.Honorable => "Melee defence +5%",
+        Tag.Honorable => "Melee defence +15%, Precision shooting +5%",
         Tag.Traitorous => "Stealth +10%",
-        Tag.Smart => "Science +10%",
+        Tag.Smart => "Science +10%, Labouring -5%, Farming -5%",
         Tag.Dumb => "Labouring +10%",
-        Tag.Brave => "Melee defence +10%",
-        Tag.Fearful => "Dodge +10%",
-        Tag.WarmKind => "Medic +10%, assassination -5%",
-        Tag.ColdCruel => "Melee attack +5%",
-        Tag.Maniacal => "Melee attack +10%, defence -10%",
+        Tag.Brave => "Melee defence +10%, Enemy attention +5%",
+        Tag.Fearful => "Athletics +10%, Ranged reload +5%",
+        Tag.WarmKind => "Medic +10%, Precision shooting +5%, Assassination -5%",
+        Tag.ColdCruel => "Melee attack +10%, Defence -5%",
+        Tag.Maniacal => "Melee attack +10%, Defence -10%",
         _ => "No passive effect"
     };
 
     public string Description => Tag switch
     {
-        Tag.Honorable => "A steady guard makes incoming blows easier to block.",
-        Tag.Traitorous => "Moves quietly and is harder to detect while sneaking.",
-        Tag.Smart => "Solves research problems more quickly.",
-        Tag.Dumb => "Excels at physical work such as mining stone or iron.",
-        Tag.Brave => "Holds a firm guard in close combat, making it easier to block attacks.",
-        Tag.Fearful => "Every 5 seconds in combat, there is a 25% chance to flee for 10 seconds. After panic begins, another episode cannot start for 25 seconds.",
-        Tag.WarmKind => "Skilled at treating wounds but less effective at knocking someone out.",
-        Tag.ColdCruel => "Strikes with precision, making melee attacks harder to block.",
-        Tag.Maniacal => "Goes on the offensive and leaves gaps in the guard. Hits are easier to land, but incoming blows are harder to block.",
-        _ => "This personality has no special effect.",
+        Tag.Honorable => "While fighting, grants allies within 10 m +5% melee defence. Multiple rallies do not stack.",
+        Tag.Traitorous => "Deals 10% more melee damage to enemies targeting someone else. No bonus in a duel.",
+        Tag.Smart => "Multiplies crafting critical chance by 1.2. A 5% chance becomes 6%.",
+        Tag.Dumb => "Each melee hit on an enemy has a 5% chance to deal double damage. Cooldown lasts 90 seconds.",
+        Tag.Brave => "With Taunt on, enemy attention rises to +30%. Gains +10% melee attack and another +10% melee defence. You control Taunt.",
+        Tag.Fearful => "Severe wounds in combat can trigger 4 seconds of flight unless legs are badly hurt. Cooldown lasts 60 seconds.",
+        Tag.WarmKind => "Allies within 10 m gain 5% in labouring, science, engineering, robotics, weapon, armour and crossbow smithing, farming and cooking. Does not stack.",
+        Tag.ColdCruel => "Deals 10% more cut, blunt and pierce damage in melee against enemies below 75% overall health.",
+        Tag.Maniacal => "The first damaging hit triggers 10 s of Frenzy. Ignores light flinches, reloads personal crossbows 20% faster and avoids friendly fire 20% less. After 80 s, another hit can trigger Frenzy.",
+        _ => "This personality has no special effect."
     };
 
     public string Passive(Options options) => options.Stats(Player) ? Effect : "Stat effects disabled";
 
-    public string Behaviour(Options options)
+    public string Detail(Options options, Func<string,string> tr)
     {
-        if (Tag != Tag.Fearful) return "";
-        if (!options.Panic(Player)) return "Panic disabled";
-        return Player ? "May flee in combat when badly injured." : "May flee in combat.";
+        if (Tag == Tag.Fearful)
+            return options.Panic(Player) ? tr(Description) + " " + tr(Player ? "25% every 30 s." : "33% every 10 s.") : tr("Panic disabled");
+        if (!options.Stats(Player)) return tr("Stat effects disabled");
+        var (spread, avoid) = Ratings.Crossbow(Tag);
+        if (spread == 0 && avoid == 0) return tr(Description);
+        return tr(Description) + "\n" + string.Format(tr("Crossbow spread {0:+0;-0}%, friendly-fire avoidance {1:+0;-0}%."), spread, avoid);
     }
 }

@@ -1,0 +1,34 @@
+[b]Requires Meitou Client 0.59.2 or later. Tested on 0.59.2 for local play. English and Spanish included.[/b]
+
+A brave fighter can draw enemies away from a wounded squadmate. A smart smith has a better chance of making exceptional gear. A fearful scout might run when badly hurt. Personality Quirks gives nine of Kenshi’s existing personalities effects in combat and at work, without changing trained levels.
+
+[h2]Getting started[/h2]
+Subscribe, enable PersonalityQuirks-Meitou in the Meitou launcher and restart the client. You can continue an existing save. This is a Meitou code mod. It requires neither RE_Kenshi nor the original Personality Quirks mod. If you installed this port manually, move the local copy outside the mods folder to receive Workshop updates.
+
+Open Stats and hover over [b]Personality[/b] beside Attributes to see the character’s quirk. In Settings → Mods → PersonalityQuirks-Meitou, player effects and both panic switches start enabled. NPC effects start disabled. The effects switches also control giving and receiving auras. Panic has its own switches.
+
+[h2]Personality effects[/h2]
+[list]
+[*][b]Honorable — Rallying[/b] +15% melee defence and +5% precision shooting. While fighting, grants allies within 10 m +5% melee defence.
+[*][b]Traitorous — Dirty Tactics[/b] +10% stealth. Deals 10% more melee damage to enemies targeting someone else.
+[*][b]Smart — Methodical[/b] +10% science, −5% labouring and farming. Crafting critical chance increases by 20% relative to the existing chance. A 5% chance becomes 6%. Works with CraftCrit.
+[*][b]Dumb — Dumb Luck[/b] +10% labouring. Each melee hit on an enemy has a 5% chance to deal double damage. Cooldown of 90 seconds.
+[*][b]Brave — Daring[/b] +10% melee defence and +5% enemy attention. With Taunt, the total bonuses become +10% melee attack, +20% melee defence and +30% attention. You control Taunt.
+[*][b]Fearful — Panic[/b] +10% athletics and +5% ranged reload speed. Serious injuries in combat can trigger a four-second flight unless the legs are badly hurt. Players roll 25% every 30 seconds, NPCs one in three every 10 seconds. Cooldown of 60 seconds.
+[*][b]Warm / Kind — Cheerful[/b] +10% Medic, +5% precision shooting and −5% assassination. Allies within 10 m gain 5% in labouring, science, engineering, robotics, weapon, armour and crossbow smithing, farming and cooking.
+[*][b]Cold / Cruel — Sadistic[/b] +10% melee attack and −5% melee defence. Deals 10% more melee damage to enemies below 75% overall health.
+[*][b]Maniacal — Frenzy[/b] +10% melee attack and −10% melee defence. The first damaging hit triggers 10 seconds of Frenzy. Ignores light flinches, reloads personal crossbows 20% faster and reduces friendly-fire avoidance by 20%. Heavy stumbles, knockdowns and incoming damage stay unchanged. Another hit can trigger Frenzy 80 seconds after activation.
+[/list]
+Identical auras do not stack. No automatic medical or work orders. Timers reset on load.
+
+[h2]Personal crossbows[/h2]
+Less spread means tighter shots. Higher avoidance helps protect allies. These additional adjustments leave turrets unchanged.
+[list]
+[*]Traitorous — spread −10%, friendly-fire avoidance −10%
+[*]Smart — spread −5%, avoidance +5%
+[*]Dumb — spread +5%, avoidance −5%
+[*]Brave — spread +5%, avoidance +5%
+[*]Cold / Cruel — spread −5%, avoidance −5%
+[/list]
+
+[url=https://github.com/dausthekaus/PersonalityQuirks-Meitou]Source and documentation[/url]

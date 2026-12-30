@@ -1,6 +1,6 @@
 {
   "id": "personality-quirks-meitou",
-  "version": "0.2.0",
+  "version": "0.4.0",
   "apiVersion": 11,
   "gameVersion": ">=0.59.2",
   "assemblies": ["PersonalityQuirks-Meitou.dll"],

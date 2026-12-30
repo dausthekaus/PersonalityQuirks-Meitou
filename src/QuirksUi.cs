@@ -41,7 +41,8 @@ internal sealed class QuirksUi(Options options, Func<string, string> tr) : IUiEx
     internal string Effects(Trait trait)
     {
         var passive = tr(trait.Passive(options));
-        return trait.Behaviour(options) is { Length: > 0 } text ? passive + "\n" + tr(text) : passive;
+        var detail = trait.Detail(options, tr);
+        return tr(trait.Quirk) + "\n" + passive + (detail == passive ? "" : "\n" + detail);
     }
 
     // Use the empty strip below the attributes frame. Kenshi Origins uses the frame itself.
@@ -58,7 +59,7 @@ internal sealed class QuirksUi(Options options, Func<string, string> tr) : IUiEx
         var heading = new UiRect(panel.X, top, panel.Width, 22 * scale);
         var body = new UiRect(panel.X, top + heading.Height, panel.Width, room - heading.Height);
         Add("name", heading, tr("Personality") + " · " + tr(trait.Name), 15, "#634628");
-        Add("effects", body, Effects(trait), 14, "#38291D");
+        Add("effects", body, tr(trait.Quirk) + "\n" + tr(trait.Passive(options)), 13, "#38291D");
 
         void Add(string name, UiRect area, string text, int pixels, string colour)
         {

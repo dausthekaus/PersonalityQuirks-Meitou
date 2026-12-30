@@ -10,4 +10,12 @@ for file in "$name.dll" "$name.mod" meitou.json; do
 done
 cd artifacts
 sha256sum "$name/$name.dll" "$name/$name.mod" "$name/meitou.json" > checksums
-python3 -m zipfile -c "$name.zip" "$name"
+# Package only runtime files, even if the staging directory has old builds or local files.
+python3 - "$name" <<'PYTHON'
+import sys, zipfile
+name = sys.argv[1]
+with zipfile.ZipFile(name + ".zip", "w", zipfile.ZIP_DEFLATED) as archive:
+    for filename in (name + ".dll", name + ".mod", "meitou.json"):
+        archive.write(name + "/" + filename)
+PYTHON
+python3 -m zipfile -t "$name.zip"

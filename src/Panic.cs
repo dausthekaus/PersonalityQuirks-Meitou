@@ -61,8 +61,9 @@ internal sealed class Panic(FleeSystem flee, RngPurpose purpose, Options options
             var id = new CharacterId(i, hot.Generation);
             if (_timers.ContainsKey(id)) continue;
 
-            bool panic = (!c.IsPlayer || BadlyInjured(c)) && (Rng.Hash(world.Seed, Rng.Key(id), purpose, (ulong)now) & 3) == 0;
-            var timer = new Timer(now + (panic ? 25 : 5) * second, panic ? now + 10 * second : 0);
+            bool panic = BadlyInjured(c) && Rng.Float(Rng.Hash(world.Seed, Rng.Key(id), purpose, (ulong)now))
+                < (c.IsPlayer ? .25f : 1f / 3);
+            var timer = new Timer(now + (panic ? 60 : c.IsPlayer ? 30 : 10) * second, panic ? now + 4 * second : 0);
             _timers.Add(id, timer);
             if (panic) Insert(world, i, timer.Until);
         }
@@ -70,7 +71,9 @@ internal sealed class Panic(FleeSystem flee, RngPurpose purpose, Options options
 
     private bool CanPanic(CharacterCold c) =>
         c.Personality == (int)Tag.Fearful && options.Panic(c.IsPlayer) && !c.Departed &&
-        !c.IsImprisoned && c.CarriedBy.IsNone && c.Medical is { Incapacitated: false };
+        !c.IsImprisoned && c.CarriedBy.IsNone && c.Medical is { Incapacitated: false, LegsMessedUp: false, Crawling: false } body &&
+        !body.Parts.Any(p => p.Template.Type == BodyPartType.Leg &&
+            (p.Limb is LimbState.Stump or LimbState.Crushed || p.Fraction < .25f));
 
     private static bool Running(CharacterCold c) => c.Fleeing ||
         c.Running?.Row is TaskType.RunAway or TaskType.RunAwayForced ||

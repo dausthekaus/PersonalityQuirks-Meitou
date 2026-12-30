@@ -85,10 +85,10 @@ internal static class NativeStats
         }
         if (!_ui.Settings.Stats(trait.Player)) ui.Text(tr("Stat effects disabled"), left, next, 12, ui.Tokens.GreyedBright);
         ui.Fill(new(middle, top, s, box.Height - 32 * s), ui.Tokens.Main with { W = .24f });
-        ui.Text(tr("Quirk"), right, top, 11, ui.Tokens.BrassLight, true);
-        var description = tr(trait.Description);
-        if (trait.Tag == Tag.Fearful)
-            description = tr(trait.Behaviour(_ui.Settings)) + "\n" + description;
+        string title = tr(trait.Quirk);
+        if (trait.Phase.Length > 0) title += " · " + tr(trait.Phase);
+        ui.Text(title, right, top, 14, ui.Tokens.BrassLight, true);
+        var description = trait.Detail(_ui.Settings, tr);
         float y = top + 24 * s;
         foreach (var paragraph in description.Split('\n'))
         {
