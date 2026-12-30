@@ -1,0 +1,11 @@
+bin/
+obj/
+artifacts/
+
+# Local development
+.vs/
+.idea/
+*.user
+*.suo
+Meitou.local.props
+.env

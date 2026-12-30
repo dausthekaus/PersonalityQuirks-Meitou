@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Version>0.2.0</Version>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <MeitouDirectory Condition="'$(MeitouDirectory)' == ''">$(HOME)/.local/share/Meitou/versions/0.59.2</MeitouDirectory>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="checks/**" />
+    <Reference Include="0Harmony;MeitouClient;Meitou.Core;Meitou.Simulation;Meitou.Data">
+      <HintPath>$(MeitouDirectory)/%(Identity).dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <None Update="meitou.json;PersonalityQuirks-Meitou.mod" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
