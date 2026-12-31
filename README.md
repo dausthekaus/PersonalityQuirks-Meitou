@@ -1,5 +1,9 @@
 # Personality Quirks for Meitou
 
+<img src="docs/KenshiPQ1.png" width="288" alt="Personality Quirks for Meitou">
+
+[Download v0.4.0](https://github.com/dausthekaus/PersonalityQuirks-Meitou/releases/download/v0.4.0/PersonalityQuirks-Meitou.zip) · [Release notes](https://github.com/dausthekaus/PersonalityQuirks-Meitou/releases/tag/v0.4.0)
+
 Version 0.4.0 targets MeitouClient 0.59.2 on .NET 11. Extract the folder into Kenshi's mods directory, then enable **PersonalityQuirks-Meitou** in the launcher. No RE_Kenshi installation, INI file or new game is required.
 
 In Meitou Stats, hover over or click **Personality** beside Attributes to see the passive effect and quirk in the detail panel. The right side remains free for Kenshi Origins. Hover over **Personality** in the character panel to see the effects. The Faithful stats screen also shows them below the attributes. English and Spanish follow the game's language.
